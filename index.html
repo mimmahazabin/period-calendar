@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Period Calendar</title>
+<style>
+ body {font-family:sans-serif;background:#fff5f7; text-align:center; padding:20px; }
+ h1 {color:#c2185b;}
+ .calendar {display:grid; grid-template-columns:repeat(7,48px); gap:8px; justify-content:center; }
+ .day {background:#fff;border-radius:12px; padding:10px 0; }
+ .period {background:#fce4ec;color:#c2185b; font-weight:bold; }
+ .period::before {content:"♥";color:#e91e63; }
+ .warning {margin-top:20px;background:#fff3e0; padding:12px; border-radius:12px; }
+</style>
+</head>
+<body>
+<h1>♥ Period Calendar</h1>
+<p>December 2026</p>
+<div class="calendar" id="cal"></div>
+<div class="warning" id="warn"></div>
+<script> const periodStart = 14, periodDays = 7,cycleLength = 28;
+ const cal = document.getElementById('cal');
+  for (let d=1; d<=31; d++) {const div=document.createElement('div');
+    div.className='day'+(d>=periodStart && d<periodStart+periodDays ? ' period':'');
+  div.textContent=d;
+  cal.appendChild(div);
+  } const next =periodStart+cycleLength; document.getElementById('warn').textContent = 'Next period around Jan ' +(next-31) +'. Reminder:5 days before, keep pads ready and rest well ';
+</script>
+</body>
+</html>
